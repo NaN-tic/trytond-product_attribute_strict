@@ -98,6 +98,19 @@ class AttributeSetFieldTemplate(ModelSQL, ModelView):
             ('template,name', 'Name')
         ]
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.field_:
+            field = type(self).field_
+            parts.append(field.translated().__get__(self, type(self)))
+        if self.attribute_set:
+            parts.append(self.attribute_set.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        return [('attribute_set.rec_name', *clause[1:])]
+
 
 class ProductAttributeSelectionOption(ModelSQL, ModelView):
     "Attribute Selection Option"
@@ -471,4 +484,20 @@ class ProductProductAttribute(ModelSQL, ModelView):
     def search_attribute_set(cls, name, clause):
         return [
             (('template.attribute_set',) + tuple(clause[1:])),
+            ]
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.product:
+            parts.append(self.product.rec_name)
+        if self.template:
+            parts.append(self.template.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('product.rec_name', *clause[1:]),
+            ('template.rec_name', *clause[1:]),
             ]
