@@ -241,3 +241,55 @@ msgstr "Selecció"
 msgctxt "view:product.template:"
 msgid "Attributes"
 msgstr "Atributs"
+
+msgctxt "field:product.attribute.set,fill_on_selection:"
+msgid "Fill on Selection"
+msgstr "Emplena en seleccionar"
+
+msgctxt "field:product.product,attributes:"
+msgid "Attributes"
+msgstr "Atributs"
+
+msgctxt "field:product.product,product_attribute_set:"
+msgid "Attribute Set"
+msgstr "Grup d'atributs"
+
+msgctxt "field:product.product.attribute,product:"
+msgid "Variant"
+msgstr "Variant"
+
+msgctxt "help:product.attribute.set,fill_on_selection:"
+msgid ""
+"If checked, the attributes will be created when the set is selected in a "
+"product."
+msgstr ""
+"Si marqueu aquesta casella, es crearan els atributs quan seleccioneu el "
+"conjunt en un producte."
+
+msgctxt "model:ir.model.button,string:attributes_product_update_button"
+msgid "Update Attributes Fields"
+msgstr "Actualitza els camps dels atributs"
+
+msgctxt "model:product.attribute,string:"
+msgid "Product Attribute"
+msgstr "Atribut de producte"
+
+msgctxt "model:product.attribute-product.attribute-set,string:"
+msgid "Product Attribute - Product Attribute - Set"
+msgstr "Atribut de producte - Grup d'atributs"
+
+msgctxt "model:product.attribute.field_template,string:"
+msgid "Product Attribute Field Template"
+msgstr "Plantilla de camp d'atribut de producte"
+
+msgctxt "model:product.attribute.selection_option,string:"
+msgid "Product Attribute Selection Option"
+msgstr "Opció de selecció d'atributs"
+
+msgctxt "model:product.attribute.set,string:"
+msgid "Product Attribute Set"
+msgstr "Grup d'atributs de producte"
+
+msgctxt "model:product.product.attribute,string:"
+msgid "Product Attribute"
+msgstr "Atribut de producte"
